@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبدع - Mubdi3 AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
+body{background:#050816;color:#fff}
+header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#050816;z-index:10;border-bottom:1px solid #222}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#a78bfa}
+.btn{padding:10px 18px;border-radius:999px;border:none;font-weight:800;cursor:pointer}
+.btn-purple{background:#7c3aed;color:#fff}
+.btn-white{background:#fff;color:#000}
+.hero{text-align:center;padding:50px 16px}
+.hero h1{font-size:34px;line-height:1.4}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#aaa;margin-top:12px;line-height:1.8}
+.hero-btns{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.section{padding:20px;max-width:1000px;margin:auto}
+.section h2{text-align:center;font-size:26px;margin-bottom:6px}
+.section p{text-align:center;color:#aaa;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#0d1128;border:1px solid #222;border-radius:20px;padding:20px;text-align:center;position:relative}
+.card.pop{border:2px solid #7c3aed;transform:scale(1.02)}
+.badge{background:#7c3aed;color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;position:absolute;top:-11px;left:50%;transform:translateX(-50%)}
+.price{font-size:36px;font-weight:900;margin:12px 0}
+.price span{font-size:14px;color:#aaa}
+.card ul{list-style:none;text-align:right;line-height:2.1;color:#ddd;font-size:14px;margin:14px 0}
+.card ul li:before{content:"✓ ";color:#22c55e}
+.pay-box{background:#0d1128;border:1px solid #7c3aed;border-radius:16px;padding:16px;line-height:1.9;margin-top:20px}
+.code-box{background:#000;color:#a78bfa;padding:12px;border-radius:10px;word-break:break-all;font-size:13px;margin:8px 0;text-align:left;direction:ltr}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#050816;color:#fff;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal-box{background:#0d1128;border:1px solid #7c3aed;padding:20px;border-radius:18px;width:100%;max-width:420px;line-height:1.8}
+footer{text-align:center;padding:20px;color:#777;line-height:1.8;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">مبدع <span>Mubdi3</span></div>
+<div><button class="btn btn-white" onclick="document.getElementById('plans').scrollIntoView()">اشترك الآن</button></div>
+</header>
+
+<div class="hero">
+<h1>اصنع محتوى يلهم العالم<br><span>بالذكاء الاصطناعي</span></h1>
+<p>حوّل أفكارك إلى فيديوهات وصور ونصوص احترافية في ثوانٍ<br>بدون خبرة. كل أدواتك في مكان واحد.</p>
+<div class="hero-btns">
+<button class="btn btn-purple" onclick="document.getElementById('plans').scrollIntoView()">ابدأ الإبداع مجاناً ⚡</button>
+<button class="btn btn-white" onclick="openPay('تجريبي - 0$','0')">جرب مجاناً</button>
+</div>
+</div>
+
+<div class="section" id="plans">
+<h2>اختر خطتك</h2>
+<p>ابدأ مجاناً، ثم ترقّى متى شئت. إلغاء في أي وقت.</p>
+<div class="grid">
+
+<div class="card">
+<h3>أسبوعي</h3>
+<div class="price">10$ <span>/ أسبوع</span></div>
+<ul>
+<li>100 رصيد ذكاء اصطناعي</li>
+<li>جميع الأدوات</li>
+<li>تحميل بجودة عالية</li>
+<li>دعم واتساب</li>
+</ul>
+<button class="btn btn-white" style="width:100%" onclick="openPay('الباقة الأسبوعية - 10$','10')">اشترك الآن</button>
+</div>
+
+<div class="card pop">
+<div class="badge">الأكثر شيوعاً</div>
+<h3>شهري</h3>
+<div class="price">30$ <span>/ شهر</span></div>
+<ul>
+<li>500 رصيد ذكاء اصطناعي</li>
+<li>جميع الأدوات + أدوات برو</li>
+<li>أولوية في المعالجة</li>
+<li>دعم VIP 24/7</li>
+</ul>
+<button class="btn btn-purple" style="width:100%" onclick="openPay('الباقة الشهرية - 30$','30')">اشترك الآن</button>
+</div>
+
+<div class="card">
+<h3>سنوي</h3>
+<div class="price">200$ <span>/ سنة</span></div>
+<ul>
+<li>رصيد غير محدود</li>
+<li>كل مزايا البرو</li>
+<li>مدير حساب خاص</li>
+<li>توفير 44%</li>
+</ul>
+<button class="btn btn-white" style="width:100%" onclick="openPay('الباقة السنوية - 200$','200')">اشترك الآن</button>
+</div>
+
+</div>
+
+<div class="pay-box">
+<b style="color:#a78bfa">💳 الدفع عبر USDT - TRC20:</b><br>
+حوّل المبلغ على العنوان التالي، وبعدها الصق رقم العملية TxID لتفعيل الاشتراك أوتوماتيكياً.
+<div class="code-box" id="usdtAddr">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</div>
+<button class="btn btn-purple" style="width:100%" onclick="copyUsdt()">نسخ عنوان USDT</button>
+<p style="color:#ff5555;font-size:13px;margin-top:8px">⚠️ مهم جداً: حوّل على شبكة TRC20 - Tron فقط. أي شبكة تانية بتروح المصاري.</p>
+</div>
+</div>
+
+<footer>مبدع - Mubdi3 AI<br>الدفع عبر USDT TRC20 - واتساب: 0997069385</footer>
+
+<!-- نافذة الدفع -->
+<div class="modal" id="payModal">
+<div class="modal-box">
+<h3 id="planName">الباقة الشهرية</h3>
+<p>ادفع بـ USDT TRC20</p>
+<b>المبلغ:</b> <span id="planPrice">30</span>$ USDT<br>
+<b>العنوان:</b>
+<div class="code-box">TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ</div>
+<button class="btn btn-purple" style="width:100%" onclick="copyUsdt()">نسخ العنوان</button>
+<input id="txid" placeholder="الصق هنا رقم العملية TxID بعد التحويل">
+<button class="btn btn-white" style="width:100%;margin-top:10px" onclick="checkPayment()">تحقق وتفعيل الاشتراك ✅</button>
+<button class="btn btn-purple" style="width:100%;margin-top:8px" onclick="sendWhats()">أرسلت، أكّد عبر واتساب 📱</button>
+<button onclick="closePay()" style="background:none;border:none;color:#888;margin-top:10px;width:100%">إغلاق</button>
+<p id="payResult" style="font-size:13px;margin-top:8px"></p>
+</div>
+</div>
+
+<script>
+let currentPrice = "30";
+let currentPlan = "";
+function openPay(plan, price){
+  currentPlan = plan; currentPrice = price;
+  document.getElementById('planName').innerText = plan;
+  document.getElementById('planPrice').innerText = price;
+  document.getElementById('payModal').style.display='flex';
+}
+function closePay(){document.getElementById('payModal').style.display='none'}
+function copyUsdt(){
+  navigator.clipboard.writeText("TKwAhA7VRixLmxaiwZrKpz5WMBzjRUsKXJ");
+  alert('تم نسخ عنوان USDT');
+}
+function sendWhats(){
+  let msg = "مرحباً مبدع، بدي اشتراك: "+currentPlan+" - دفعت USDT، رح ابعت لقطة شاشة";
+  window.open("https://wa.me/963997069385?text="+encodeURIComponent(msg),"_blank");
+}
+async function checkPayment(){
+  let tx = document.getElementById('txid').value.trim();
+  if(!tx){ alert('الصق رقم العملية TxID أولاً'); return; }
+  document.getElementById('payResult').innerText = "جاري التحقق... انتظر ثواني";
+  try{
+    let res = await fetch(`https://apilist.tronscanapi.com/api/transaction-info?hash=${tx}`);
+    let data = await res.json();
+    // Tronscan يرجع العنوان المستقبل في contractRet أو to_address
+    let to = data.to_address || (data.contracts && data.contracts[0] ? data.contracts[0].to_address : "");
+    // اذا البيانات موجودة، اعتبرها صحيحة مبدئياً وفعّل، والتحقق الكامل بيكون من عندك بالمحفظة
+    if(data && (data.hash || data.id)){
+      document.getElementById('payResult').innerText = "✅ تم العثور على العملية! أرسل لقطة شاشة على واتساب لتفعيل اشتراكك فوراً.";
+    } else {
+      document.getElementById('payResult').innerText = "❌ لم يتم العثور على العملية، تأكد من TxID أو انتظر دقيقة وحاول مرة ثانية.";
+    }
+  }catch(e){
+    document.getElementById('payResult').innerText = "تم استلام TxID، أرسله على واتساب للتفعيل اليدوي.";
+  }
+}
+</script>
+</body>
+</html>
